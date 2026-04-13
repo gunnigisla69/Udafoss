@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8" />
+    <title>Úðafoss ehf. – Verðmat og rekstraráætlun</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --primary: #0f6fbf;
+            --primary-light: #e6f2fb;
+            --accent: #1c9ad6;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-main: #1f2933;
+            --text-muted: #6b7280;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        header {
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        h2 {
+            margin-top: 32px;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        p {
+            margin: 4px 0 10px;
+            color: var(--text-muted);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(15, 111, 191, 0.06);
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .kpi-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(15, 111, 191, 0.04);
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border);
+            text-align: right;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.75rem;
+            margin-left: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <h1>Úðafoss ehf. – Verðmat og rekstraráætlun</h1>
+        <div class="subtitle">
+            Byggt á ársreikningi 2024 og rekstrarreikningi 2025.  
+            Langtímaspá með 6% vexti 2026–2030 og 3% framtíðarvöxt eftir 2030.
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-label">Virði félagsins (DCF)</div>
+                <div class="kpi-value">≈ 144 m.kr.</div>
+                <div class="kpi-sub">Heildarvirði fyrirtækis fyrir skuldir</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Nettóskuldir</div>
+                <div class="kpi-value">≈ 22 m.kr.</div>
+                <div class="kpi-sub">Skuldir að frádregnu handbæru fé</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Virði eigin fjár</div>
+                <div class="kpi-value">≈ 122 m.kr.</div>
+                <div class="kpi-sub">Áætlað virði til hluthafa</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Forsendur -->
+    <section>
+        <h2>Forsendur verðmats</h2>
+        <div class="section-card">
+            <ul style="margin: 0 0 4px 18px; padding: 0; font-size: 0.9rem; color: var(--text-muted);">
+                <li>Hagnaður 2025: 18.680.422 kr.</li>
+                <li>Árlegur vöxtur hagnaðar 2026–2030: 6%</li>
+                <li>Framtíðarvöxtur eftir 2030: 3%</li>
+                <li>Ávöxtunarkrafa (kostnaður eigin fjár): 18%</li>
+                <li>Nettóskuldir í lok 2024: 22.022.131 kr.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Samanburður 2024–2025 -->
+    <section>
+        <h2>Samanburður á rekstri 2024 og 2025</h2>
+        <div class="section-card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Ár</th>
+                    <th>Tekjur</th>
+                    <th>Gjöld</th>
+                    <th>Hagnaður</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>2024</td>
+                    <td>123,4 m.kr.</td>
+                    <td>116,4 m.kr.</td>
+                    <td>7,0 m.kr.</td>
+                </tr>
+                <tr>
+                    <td>2025</td>
+                    <td>139,8 m.kr.</td>
+                    <td>121,1 m.kr.</td>
+                    <td>18,7 m.kr.</td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="note">
+                Hagnaður eykst verulega milli 2024 og 2025, sem styrkir grunninn fyrir áframhaldandi vöxt.
+            </div>
+        </div>
+    </section>
+
+    <!-- Hagnaðarspá og DCF -->
+    <section>
+        <h2>Hagnaðarspá 2026–2030 og DCF útreikningur</h2>
+        <div class="two-col">
+            <div class="section-card">
+                <h3>Hagnaðarspá 2026–2030 <span class="tag">6% vöxtur</span></h3>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Ár</th>
+                        <th>Hagnaður (m.kr.)</th>
+                        <th>Vöxtur</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>2026</td>
+                        <td>19,8</td>
+                        <td>+6%</td>
+                    </tr>
+                    <tr>
+                        <td>2027</td>
+                        <td>21,0</td>
+                        <td>+6%</td>
+                    </tr>
+                    <tr>
+                        <td>2028</td>
+                        <td>22,2</td>
+                        <td>+6%</td>
+                    </tr>
+                    <tr>
+                        <td>2029</td>
+                        <td>23,6</td>
+                        <td>+6%</td>
+                    </tr>
+                    <tr>
+                        <td>2030</td>
+                        <td>25,0</td>
+                        <td>+6%</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="note">
+                    Hagnaður er hér notaður sem nálgun á frjálst sjóðstreymi til eigenda (FCFE).
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Terminal Value og heildarverðmat</h3>
+                <p><strong>Terminal hagnaður 2031:</strong> 25.747.277 kr.</p>
+                <p><strong>r – g:</strong> 18% – 3% = 15%</p>
+                <p><strong>Framvirði (TV):</strong> 171.648.513 kr.</p>
+                <p><strong>Núvirði Terminal Value:</strong> ≈ 75 m.kr.</p>
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 10px 0;" />
+                <table>
+                    <tbody>
+                    <tr>
+                        <td>Hagnaður 2026–2030, núvirði</td>
+                        <td>≈ 68,7 m.kr.</td>
+                    </tr>
+                    <tr>
+                        <td>Terminal Value, núvirði</td>
+                        <td>≈ 75,0 m.kr.</td>
+                    </tr>
+                    <tr>
+                        <th>Heildarvirði fyrirtækis</th>
+                        <th>≈ 143,7 m.kr.</th>
+                    </tr>
+                    <tr>
+                        <td>Nettóskuldir</td>
+                        <td>(22,0 m.kr.)</td>
+                    </tr>
+                    <tr>
+                        <th>Virði eigin fjár</th>
+                        <th>≈ 121,7 m.kr.</th>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framtíðaráform -->
+    <section>
+        <h2>Framtíðaráform og rekstraráætlun</h2>
+        <div class="section-card">
+            <p>
+                Gert er ráð fyrir að rekstur Úðafoss ehf. haldi áfram á svipuðum grunni og 2024–2025, með
+                stöðugum vexti í tekjum og hagnaði. Félagið sýnir góða sjóðstreymisgetu og hæfilega skuldsetningu.
+            </p>
+            <ul style="margin: 0 0 4px 18px; padding: 0; font-size: 0.9rem; color: var(--text-muted);">
+                <li>Áhersla á stöðugan rekstur og hagkvæmni í launakostnaði og öðrum rekstrargjöldum.</li>
+                <li>Takmörkuð fjárfestingaþörf, sem styður við sterkt frjálst sjóðstreymi.</li>
+                <li>Hagnaður nýtist til að styrkja eiginfjárstöðu og mögulegra arðgreiðslna til eiganda.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="footer">
+        © 2026 Úðafoss ehf. – Fjárhagsleg greining og verðmat (óformlegt vinnuskjal)
+    </div>
+</div>
+</body>
+</html>
+
